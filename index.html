@@ -368,10 +368,6 @@
 
     <!-- Hero Content: Golden Archway Karakter Desainer + Bio & CTA -->
     <div class="max-w-5xl mx-auto px-6 sm:px-10 -mt-4 sm:-mt-10 md:-mt-14 relative z-10">
-    </div>
-
-    <!-- Hero Content: Golden Archway Karakter Desainer + Bio & CTA -->
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 sm:-mt-12 md:-mt-16 relative z-10">
       <div class="bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-mint-aqua shadow-xl p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         
         <!-- Kolom Kiri: Golden Archway dengan Ilustrasi Karakter Desainer -->
@@ -768,6 +764,53 @@
   </footer>
 
   <!-- ===================================================================== -->
+  <!-- 6. LIGHTBOX VIEWER MODAL (DETAIL & ZOOM KARYA)                        -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-cobalt-dark/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeLightbox()">
+    <div class="bg-cream-warm border-4 border-sunny rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative flex flex-col max-h-[90vh]">
+      <!-- Top Bar Lightbox -->
+      <div class="px-5 py-3.5 bg-cobalt text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lightboxCategoryBadge" class="px-3 py-0.5 rounded-full bg-sunny text-cobalt text-xs font-bold shrink-0">Kategori</span>
+          <span id="lightboxFolderBadge" class="hidden px-3 py-0.5 rounded-full bg-mint-aqua text-cobalt text-xs font-semibold truncate">Folder</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="lightboxCounter" class="text-xs text-sunny-lime font-semibold mr-1">1 / 1</span>
+          <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-rose-pastel hover:text-cobalt text-white font-bold flex items-center justify-center transition cursor-pointer" aria-label="Tutup Pratinjau">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Gambar Utama + Navigasi Kiri/Kanan -->
+      <div class="relative flex-1 bg-cream-sky flex items-center justify-center p-4 sm:p-6 overflow-auto min-h-[260px]">
+        <button id="lightboxPrevBtn" onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-5 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border-2 border-cobalt text-cobalt hover:bg-sunny font-bold shadow-lg flex items-center justify-center transition cursor-pointer" aria-label="Karya Sebelumnya">
+          ‹
+        </button>
+
+        <div id="lightboxMediaContainer" class="max-w-full max-h-[58vh] flex items-center justify-center rounded-2xl overflow-hidden shadow-md bg-white border border-mint-aqua">
+          <!-- Gambar atau SVG dirender via JS -->
+        </div>
+
+        <button id="lightboxNextBtn" onclick="navigateLightbox(1)" class="absolute right-3 sm:right-5 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 border-2 border-cobalt text-cobalt hover:bg-sunny font-bold shadow-lg flex items-center justify-center transition cursor-pointer" aria-label="Karya Berikutnya">
+          ›
+        </button>
+      </div>
+
+      <!-- Keterangan Karya -->
+      <div class="p-5 bg-white border-t border-mint-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 id="lightboxTitle" class="text-lg sm:text-xl font-extrabold text-cobalt">Judul Karya</h3>
+          <p id="lightboxDescription" class="text-xs sm:text-sm text-cobalt/75 mt-1">Deskripsi karya desain.</p>
+        </div>
+        <span id="lightboxYear" class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-rose-soft text-cobalt text-xs font-bold shrink-0">
+          2026
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- 7. ADMIN MODE DRAWER (NO-CODE TEXT & PORTFOLIO MANAGER)               -->
   <!-- ===================================================================== -->
   <div id="adminDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-cobalt-dark/60 backdrop-blur-sm flex justify-end">
@@ -934,6 +977,25 @@
         <form id="formAddArtwork" onsubmit="handleAddArtwork(event)" class="hidden space-y-4">
           <div class="bg-white p-4 rounded-2xl border border-mint-aqua space-y-3.5 shadow-sm">
             <h3 class="font-bold text-cobalt text-sm">Unggah / Tambahkan Desain Baru</h3>
+
+            <div>
+              <label class="block text-xs font-bold text-cobalt mb-1">Judul Karya Desain *</label>
+              <input type="text" id="artTitleInput" required placeholder="Contoh: Ilustrasi Sampul Buku Dongeng" class="w-full px-3.5 py-2.5 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cobalt mb-1">Pilih Kategori *</label>
+                <select id="artCategorySelect" onchange="updateAdminFolderDropdown()" class="w-full px-3.5 py-2.5 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt">
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cobalt mb-1">Simpan ke Dalam Folder</label>
+                <select id="artFolderSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt">
+                  <option value="">-- Karya Satuan (Tanpa Folder) --</option>
+                </select>
+              </div>
+            </div>
 
             <div>
               <label class="block text-xs font-bold text-cobalt mb-1">Sumber Gambar (Upload Lokal atau Path Folder images/)</label>
@@ -1623,6 +1685,33 @@ print("Sukses memperbarui portfolio.json!")</pre>
       activeBtn.className = "admin-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold bg-sunny-lime text-cobalt border-t-2 border-x-2 border-cobalt/15 whitespace-nowrap cursor-pointer";
     }
 
+    function renderCategoryFilterBar() {
+      const container = document.getElementById("categoryFilterBar");
+      container.innerHTML = "";
+
+      portfolioData.categories.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const count = cat === "Semua Kategori"
+          ? portfolioData.artworks.length
+          : portfolioData.artworks.filter((a) => a.category === cat).length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        btn.className = isActive
+          ? "px-4 sm:px-5 py-2.5 rounded-full bg-cobalt text-sunny-lime font-bold text-xs sm:text-sm shadow-md border-2 border-cobalt transition transform scale-105 cursor-pointer flex items-center gap-2"
+          : "px-4 sm:px-5 py-2.5 rounded-full bg-white/90 text-cobalt font-semibold text-xs sm:text-sm border-2 border-mint-aqua hover:bg-sunny/40 transition cursor-pointer flex items-center gap-2";
+
+        btn.innerHTML = `
+          <span>${cat}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] ${isActive ? "bg-sunny-lime text-cobalt" : "bg-mint-pale text-cobalt"}">${count}</span>
+        `;
+        btn.onclick = () => selectCategory(cat);
+        container.appendChild(btn);
+      });
+    }
+
     function selectCategory(cat) {
       activeCategory = cat;
       activeFolderId = null; // Kembali ke tampilan daftar folder saat ganti kategori
@@ -1910,27 +1999,6 @@ print("Sukses memperbarui portfolio.json!")</pre>
     // =========================================================================
     // ADMIN MODE (NO-CODE MANAGER + EXPORT JSON)
     // =========================================================================
-    function openAdminDrawer() {
-      populateAdminDropdowns();
-      document.getElementById("adminDrawerBackdrop").classList.remove("hidden");
-    }
-
-    function closeAdminDrawer() {
-      document.getElementById("adminDrawerBackdrop").classList.add("hidden");
-    }
-
-    function switchAdminTab(tabName) {
-      document.getElementById("formAddArtwork").classList.toggle("hidden", tabName !== "addArtwork");
-      document.getElementById("panelAddFolder").classList.toggle("hidden", tabName !== "addFolder");
-      document.getElementById("panelGithubPython").classList.toggle("hidden", tabName !== "githubPython");
-
-      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
-        btn.className = "admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-cobalt/70 hover:text-cobalt cursor-pointer";
-      });
-      const activeBtn = document.getElementById(`tabBtn-${tabName}`);
-      activeBtn.className = "admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-sunny text-cobalt border-t-2 border-x-2 border-cobalt/15 cursor-pointer";
-    }
-
     function showAdminToast(msg) {
       const toast = document.getElementById("adminToast");
       document.getElementById("adminToastText").textContent = msg;
@@ -2072,29 +2140,6 @@ print("Sukses memperbarui portfolio.json!")</pre>
       populateTextEditorForm();
       renderAllViews();
       showAdminToast("Data & kata-kata portofolio dikembalikan ke pengaturan awal.");
-    }
-        return a;
-      });
-
-      const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "portfolio.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showAdminToast("File portfolio.json berhasil diunduh! Siap di-upload ke folder data/ di GitHub.");
-    }
-
-    function resetToDefaultData() {
-      localStorage.removeItem("neilla_portfolio_data_v1");
-      portfolioData = structuredClone(DEFAULT_PORTFOLIO_DATA);
-      activeCategory = "Semua Kategori";
-      activeFolderId = null;
-      renderAllViews();
-      showAdminToast("Data portofolio dikembalikan ke pengaturan awal.");
     }
 
     function copyPythonScript() {
