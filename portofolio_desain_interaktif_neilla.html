@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neilla's Design Portfolio — Portofolio Desain Kreatif</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            cobalt: {
+              DEFAULT: '#1D3587',
+              light: '#2A4AB0',
+              dark: '#142561',
+            },
+            sunny: {
+              DEFAULT: '#F6DF4B',
+              lime: '#E8EE63',
+              soft: '#FFF9C4',
+            },
+            rose: {
+              pastel: '#F4A2B8',
+              deep: '#EC8BA8',
+              soft: '#FDE8EE',
+            },
+            mint: {
+              aqua: '#7CCBC4',
+              soft: '#B8EAE4',
+              pale: '#E6F7F5',
+            },
+            cream: {
+              warm: '#FFFDF5',
+              sky: '#F2F7FB',
+            },
+            sage: {
+              DEFAULT: '#8BC37A',
+              dark: '#5E964E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pengaturan Font Utama & Pola Latar Storybook */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #FFFDF5;
+      color: #1D3587;
+      overflow-x: hidden;
+    }
+
+    /* Pola Latar Wallpaper Botani Halus (Terinspirasi dari latar belakang ilustrasi) */
+    .storybook-wallpaper {
+      background-color: #FFFDF5;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(184, 234, 228, 0.35) 0%, transparent 32%),
+        radial-gradient(circle at 82% 18%, rgba(244, 162, 184, 0.25) 0%, transparent 30%),
+        radial-gradient(circle at 50% 65%, rgba(246, 223, 75, 0.16) 0%, transparent 45%),
+        radial-gradient(#7CCBC4 0.85px, transparent 0.85px),
+        radial-gradient(#F4A2B8 0.85px, #FFFDF5 0.85px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 18px 18px;
+    }
+
+    /* Bingkai Sisi Mint-Aqua Storybook */
+    .storybook-frame-border {
+      border-left: 10px solid #7CCBC4;
+      border-right: 10px solid #7CCBC4;
+      box-shadow: inset 4px 0 0 #B8EAE4, inset -4px 0 0 #B8EAE4;
+    }
+    @media (min-width: 768px) {
+      .storybook-frame-border {
+        border-left: 18px solid #7CCBC4;
+        border-right: 18px solid #7CCBC4;
+        box-shadow: inset 6px 0 0 #B8EAE4, inset -6px 0 0 #B8EAE4;
+      }
+    }
+
+    /* Animasi Halus untuk Lilin Chandelier & Bintang */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+      50% { transform: scale(1.15) translateY(-1px); opacity: 0.85; }
+    }
+    .candle-flame {
+      animation: flicker 1.8s infinite ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    .chandelier-sway {
+      animation: gentleSway 5s infinite ease-in-out;
+      transform-origin: top center;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s infinite ease-in-out;
+    }
+
+    /* Efek 3D Interaktif untuk Folder Karya */
+    .folder-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-6px);
+    }
+    .folder-preview-1 {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folder-preview-2 {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folder-preview-3 {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folder-card:hover .folder-preview-1 {
+      transform: translate(-14px, -16px) rotate(-8deg);
+    }
+    .folder-card:hover .folder-preview-2 {
+      transform: translate(0px, -22px) rotate(1deg);
+    }
+    .folder-card:hover .folder-preview-3 {
+      transform: translate(14px, -15px) rotate(8deg);
+    }
+    .folder-front-flap {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
+    }
+    .folder-card:hover .folder-front-flap {
+      transform: scaleY(0.95) skewX(-1deg);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7CCBC4;
+      border-radius: 9999px;
+      border: 2px solid #FFFDF5;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1D3587;
+    }
+  </style>
+</head>
+<body class="storybook-wallpaper storybook-frame-border min-h-screen relative selection:bg-sunny selection:text-cobalt">
+
+  <!-- Dekorasi Samping Mint-Aqua: Bintang Kuning & Daun Sage di Tepi Halaman -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-y-0 left-0 w-4 md:w-6 z-40 flex flex-col justify-around items-center py-12">
+    <svg class="w-3.5 h-3.5 text-sunny drop-shadow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+    <svg class="w-3.5 h-3.5 text-sunny drop-shadow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+  </div>
+  <div aria-hidden="true" class="pointer-events-none fixed inset-y-0 right-0 w-4 md:w-6 z-40 flex flex-col justify-around items-center py-12">
+    <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+    <svg class="w-3.5 h-3.5 text-sunny drop-shadow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+    <svg class="w-3.5 h-3.5 text-sunny drop-shadow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TRANSLUCENT NAVIGATION BAR                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-cream-warm/85 border-b-2 border-mint-soft/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logo / Brand -->
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-sunny border-2 border-cobalt flex items-center justify-center shadow-sm group-hover:rotate-12 transition-transform">
+          <svg class="w-5 h-5 text-cobalt" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+        </span>
+        <span id="navBrandName" class="font-bold text-cobalt text-base sm:text-lg tracking-tight">Neilla's Studio</span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/80 px-2 py-1.5 rounded-full border border-mint-soft shadow-inner">
+        <a href="#beranda" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cobalt hover:bg-sunny/60 transition">Beranda</a>
+        <a href="#portofolio" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cobalt hover:bg-sunny/60 transition">Portofolio</a>
+        <a href="#tentang" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cobalt hover:bg-sunny/60 transition">Tentang</a>
+        <a href="#kontak" class="px-4 py-1.5 rounded-full text-sm font-semibold text-cobalt hover:bg-sunny/60 transition">Kontak</a>
+      </nav>
+
+      <!-- Tombol Admin Mode & Menu Mobile -->
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminDrawer()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-cobalt text-sunny text-xs sm:text-sm font-semibold hover:bg-cobalt-light transition shadow-md border border-sunny/40 cursor-pointer" title="Kelola Karya Tanpa Coding">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Admin Mode</span>
+        </button>
+
+        <!-- Mobile Nav Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-mint-pale text-cobalt border border-mint-aqua" aria-label="Buka Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream-warm border-t border-mint-soft px-4 py-3 space-y-1.5">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-xl font-semibold text-cobalt hover:bg-sunny/50">Beranda</a>
+      <a href="#portofolio" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-xl font-semibold text-cobalt hover:bg-sunny/50">Portofolio</a>
+      <a href="#tentang" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-xl font-semibold text-cobalt hover:bg-sunny/50">Tentang</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-xl font-semibold text-cobalt hover:bg-sunny/50">Kontak</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TOP STAGE HEADER & HERO SECTION (CUSTOM INLINE SVG ILLUSTRATION)   -->
+  <!-- ===================================================================== -->
+  <section id="beranda" class="relative overflow-hidden pt-0 pb-14 md:pb-20">
+    <!-- Custom Inline SVG Stage Curtains, Scalloped Buntings & Pink Chandeliers -->
+    <div class="w-full max-w-6xl mx-auto relative">
+      <svg viewBox="0 0 1200 340" class="w-full h-auto block select-none" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="curtainGradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#142561" />
+            <stop offset="55%" stop-color="#1D3587" />
+            <stop offset="100%" stop-color="#2A4AB0" />
+          </linearGradient>
+          <linearGradient id="curtainGradRight" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#142561" />
+            <stop offset="55%" stop-color="#1D3587" />
+            <stop offset="100%" stop-color="#2A4AB0" />
+          </linearGradient>
+          <linearGradient id="plaqueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F6DF4B" />
+            <stop offset="100%" stop-color="#E8EE63" />
+          </linearGradient>
+          <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1D3587" flood-opacity="0.2" />
+          </filter>
+        </defs>
+
+        <!-- Tirai Panggung Kiri (Royal Cobalt Blue) -->
+        <path d="M0,0 L430,0 C390,115 260,185 115,215 C75,260 55,305 45,340 L0,340 Z" fill="url(#curtainGradLeft)" />
+        <path d="M0,0 L330,0 C295,95 190,155 80,180 L0,210 Z" fill="#2A4AB0" opacity="0.65" />
+        <path d="M90,0 C75,85 50,145 15,195" stroke="#142561" stroke-width="5" fill="none" opacity="0.5" />
+        <path d="M190,0 C165,75 115,130 45,165" stroke="#142561" stroke-width="5" fill="none" opacity="0.45" />
+
+        <!-- Tirai Panggung Kanan (Royal Cobalt Blue) -->
+        <path d="M1200,0 L770,0 C810,115 940,185 1085,215 C1125,260 1145,305 1155,340 L1200,340 Z" fill="url(#curtainGradRight)" />
+        <path d="M1200,0 L870,0 C905,95 1010,155 1120,180 L1200,210 Z" fill="#2A4AB0" opacity="0.65" />
+        <path d="M1110,0 C1125,85 1150,145 1185,195" stroke="#142561" stroke-width="5" fill="none" opacity="0.5" />
+        <path d="M1010,0 C1035,75 1085,130 1155,165" stroke="#142561" stroke-width="5" fill="none" opacity="0.45" />
+
+        <!-- Pita & Umbul-umbul Scalloped Garland Kiri -->
+        <path d="M10,35 Q160,125 350,25" stroke="#F4A2B8" stroke-width="14" fill="none" stroke-linecap="round" />
+        <path d="M30,15 Q175,95 320,10" stroke="#F6DF4B" stroke-width="10" fill="none" stroke-linecap="round" />
+        <!-- Bendera Segitiga Pastel -->
+        <polygon points="85,68 115,78 92,108" fill="#B8EAE4" />
+        <polygon points="145,83 178,84 160,118" fill="#FFF9C4" />
+        <polygon points="210,77 242,67 234,104" fill="#F4A2B8" />
+        <polygon points="272,56 300,42 296,80" fill="#B8EAE4" />
+
+        <!-- Pita & Umbul-umbul Scalloped Garland Kanan -->
+        <path d="M1190,35 Q1040,125 850,25" stroke="#F4A2B8" stroke-width="14" fill="none" stroke-linecap="round" />
+        <path d="M1170,15 Q1025,95 880,10" stroke="#F6DF4B" stroke-width="10" fill="none" stroke-linecap="round" />
+        <polygon points="1115,68 1085,78 1108,108" fill="#B8EAE4" />
+        <polygon points="1055,83 1022,84 1040,118" fill="#FFF9C4" />
+        <polygon points="990,77 958,67 966,104" fill="#F4A2B8" />
+        <polygon points="928,56 900,42 904,80" fill="#B8EAE4" />
+
+        <!-- Tali Bintang Tengah -->
+        <path d="M360,185 Q600,260 840,185" stroke="#2A4AB0" stroke-width="3" fill="none" stroke-dasharray="6 4" />
+        <circle cx="430" cy="204" r="5" fill="#F6DF4B" />
+        <circle cx="515" cy="220" r="6" fill="#F6DF4B" />
+        <circle cx="600" cy="225" r="7" fill="#F6DF4B" />
+        <circle cx="685" cy="220" r="6" fill="#F6DF4B" />
+        <circle cx="770" cy="204" r="5" fill="#F6DF4B" />
+
+        <!-- Chandelier Filigree Pink Kiri -->
+        <g class="chandelier-sway" style="transform-origin: 185px 120px;">
+          <line x1="185" y1="115" x2="185" y2="185" stroke="#EC8BA8" stroke-width="4" />
+          <path d="M185,185 C150,185 125,215 110,205 C100,198 108,185 118,192" stroke="#F4A2B8" stroke-width="4.5" fill="none" stroke-linecap="round" />
+          <path d="M185,185 C220,185 245,215 260,205 C270,198 262,185 252,192" stroke="#F4A2B8" stroke-width="4.5" fill="none" stroke-linecap="round" />
+          <path d="M185,205 C160,210 145,240 132,232" stroke="#EC8BA8" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M185,205 C210,210 225,240 238,232" stroke="#EC8BA8" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M185,185 L185,255 C175,268 162,262 168,250" stroke="#1D3587" stroke-width="2.5" fill="none" />
+          <path d="M185,255 C195,268 208,262 202,250" stroke="#1D3587" stroke-width="2.5" fill="none" />
+          <!-- Lilin & Api Kuning -->
+          <rect x="107" y="175" width="6" height="14" rx="2" fill="#FFFDF5" />
+          <ellipse class="candle-flame" cx="110" cy="169" rx="4" ry="7" fill="#F6DF4B" />
+          <rect x="257" y="175" width="6" height="14" rx="2" fill="#FFFDF5" />
+          <ellipse class="candle-flame" cx="260" cy="169" rx="4" ry="7" fill="#F6DF4B" />
+          <rect x="182" y="162" width="6" height="16" rx="2" fill="#FFFDF5" />
+          <ellipse class="candle-flame" cx="185" cy="155" rx="4.5" ry="8" fill="#F6DF4B" />
+        </g>
+
+        <!-- Chandelier Filigree Pink Kanan -->
+        <g class="chandelier-sway" style="transform-origin: 1015px 120px;">
+          <line x1="1015" y1="115" x2="1015" y2="185" stroke="#EC8BA8" stroke-width="4" />
+          <path d="M1015,185 C980,185 955,215 940,205 C930,198 938,185 948,192" stroke="#F4A2B8" stroke-width="4.5" fill="none" stroke-linecap="round" />
+          <path d="M1015,185 C1050,185 1075,215 1090,205 C1100,198 1092,185 1082,192" stroke="#F4A2B8" stroke-width="4.5" fill="none" stroke-linecap="round" />
+          <path d="M1015,205 C990,210 975,240 962,232" stroke="#EC8BA8" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M1015,205 C1040,210 1055,240 1068,232" stroke="#EC8BA8" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M1015,185 L1015,255 C1005,268 992,262 998,250" stroke="#1D3587" stroke-width="2.5" fill="none" />
+          <path d="M1015,255 C1025,268 1038,262 1032,250" stroke="#1D3587" stroke-width="2.5" fill="none" />
+          <!-- Lilin & Api Kuning -->
+          <rect x="937" y="175" width="6" height="14" rx="2" fill="#FFFDF5" />
+          <ellipse class="candle-flame" cx="940" cy="169" rx="4" ry="7" fill="#F6DF4B" />
+          <rect x="1087" y="175" width="6" height="14" rx="2" fill="#FFFDF5" />
+          <ellipse class="candle-flame" cx="1090" cy="169" rx="4" ry="7" fill="#F6DF4B" />
+          <rect x="1012" y="162" width="6" height="16" rx="2" fill="#FFFDF5" />
+          <ellipse class="candle-flame" cx="1015" cy="155" rx="4.5" ry="8" fill="#F6DF4B" />
+        </g>
+
+        <!-- Plakat Judul Utama Scalloped Yellow/Gold di Tengah -->
+        <g filter="url(#softShadow)">
+          <!-- Mahkota Scallop Atas -->
+          <path d="M475,78 C490,42 545,42 560,65 C578,32 622,32 640,65 C655,42 710,42 725,78 Z" fill="#F6DF4B" stroke="#D9C22B" stroke-width="3" />
+          <!-- Awan / Oval Utama Plakat -->
+          <rect x="275" y="72" width="650" height="114" rx="57" fill="url(#plaqueGrad)" stroke="#D9C22B" stroke-width="4" />
+          <rect x="285" y="80" width="630" height="98" rx="49" fill="none" stroke="#FFFDF5" stroke-width="2.5" stroke-dasharray="8 6" />
+          <!-- Teks Judul Utama -->
+          <text id="heroBannerSvgText" x="600" y="142" text-anchor="middle" fill="#1D3587" font-family="Poppins, sans-serif" font-weight="800" font-size="42" letter-spacing="-0.5">
+            Neilla's Design Portfolio
+          </text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Hero Content: Golden Archway Karakter Desainer + Bio & CTA -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 sm:-mt-12 md:-mt-16 relative z-10">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-mint-aqua shadow-xl p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        
+        <!-- Kolom Kiri: Golden Archway dengan Ilustrasi Karakter Desainer -->
+        <div class="md:col-span-5 flex flex-col items-center relative">
+          <!-- Ikon Medali Timbangan/Kreativitas Mengambang (Terinspirasi dari emblem kiri karakter) -->
+          <div class="float-slow absolute -left-1 sm:left-3 top-14 z-20 w-16 h-16 rounded-full bg-sunny-soft border-3 border-sunny shadow-md flex flex-col items-center justify-center">
+            <svg class="w-4 h-4 text-cobalt -mt-4 mb-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <!-- Ikon Pena & Kuas Kreatif -->
+            <svg class="w-8 h-8 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </div>
+
+          <!-- SVG Golden Archway & Karakter Ilustrasi -->
+          <svg viewBox="0 0 280 330" class="w-60 sm:w-64 h-auto drop-shadow-md" aria-label="Ilustrasi Karakter Desainer Neilla">
+            <!-- Bingkai Gerbang Emas Geometris (Golden Archway) -->
+            <path d="M25,320 L25,95 L140,22 L255,95 L255,320 Z" fill="#F6DF4B" stroke="#E5C822" stroke-width="4" />
+            <!-- Latar Dalam Gerbang Royal Cobalt Blue -->
+            <path d="M44,320 L44,105 L140,44 L236,105 L236,320 Z" fill="#1D3587" />
+            <path d="M56,320 L56,112 L140,58 L224,112 L224,320 Z" fill="#2A4AB0" opacity="0.55" />
+
+            <!-- Rambut Belakang Cokelat Gelap -->
+            <path d="M84,135 C74,185 78,245 92,275 L188,275 C202,245 206,185 196,135 Z" fill="#3B1E1A" />
+
+            <!-- Tudung / Headpiece Putih & Pink Pastel -->
+            <path d="M82,135 C82,82 198,82 198,135 C198,162 186,182 178,186 L102,186 C94,182 82,162 82,135 Z" fill="#EC8BA8" />
+            <path d="M92,126 C92,86 188,86 188,126 C172,118 108,118 92,126 Z" fill="#FFFDF5" />
+
+            <!-- Wajah & Leher -->
+            <rect x="128" y="172" width="24" height="26" rx="10" fill="#FAD2C3" />
+            <path d="M100,132 C100,104 180,104 180,132 C180,164 162,182 140,182 C118,182 100,164 100,132 Z" fill="#FDE0D4" />
+
+            <!-- Poni Rambut -->
+            <path d="M100,134 C104,110 132,106 140,122 C148,106 176,110 180,134 C166,122 150,124 140,130 C130,124 114,122 100,134 Z" fill="#3B1E1A" />
+
+            <!-- Mata & Kacamata Merah-Pink Bulat -->
+            <ellipse cx="122" cy="144" rx="8" ry="6" fill="#2B1615" />
+            <circle cx="120" cy="142" r="2.2" fill="#FFFFFF" />
+            <ellipse cx="158" cy="144" rx="8" ry="6" fill="#2B1615" />
+            <circle cx="156" cy="142" r="2.2" fill="#FFFFFF" />
+            <!-- Bingkai Kacamata -->
+            <circle cx="121" cy="145" r="15" fill="none" stroke="#D9536F" stroke-width="3.5" />
+            <circle cx="159" cy="145" r="15" fill="none" stroke="#D9536F" stroke-width="3.5" />
+            <path d="M136,144 Q140,141 144,144" stroke="#D9536F" stroke-width="3" fill="none" />
+
+            <!-- Pipi Merona & Senyum -->
+            <ellipse cx="112" cy="157" rx="6" ry="3.5" fill="#F4A2B8" opacity="0.7" />
+            <ellipse cx="168" cy="157" rx="6" ry="3.5" fill="#F4A2B8" opacity="0.7" />
+            <path d="M134,165 Q140,170 146,165" stroke="#C96A7B" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+            <!-- Baju Dalam Pink & Blazer Kuning Cerah -->
+            <path d="M114,194 L166,194 L174,320 L106,320 Z" fill="#EC8BA8" />
+            <!-- Blazer Kuning -->
+            <path d="M92,202 C98,192 114,192 122,196 L128,320 L78,320 Z" fill="#F6DF4B" />
+            <path d="M188,202 C182,192 166,192 158,196 L152,320 L202,320 Z" fill="#F6DF4B" />
+            <!-- Kerah Blazer -->
+            <polygon points="116,195 130,225 112,235" fill="#E8EE63" />
+            <polygon points="164,195 150,225 168,235" fill="#E8EE63" />
+
+            <!-- Tas Selempang Putih/Krem -->
+            <path d="M112,198 L178,288" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round" />
+            <rect x="135" y="268" width="66" height="46" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+
+            <!-- Tangan Memegang Bingkai Kacamata -->
+            <rect x="92" y="138" width="13" height="26" rx="6" fill="#FDE0D4" />
+            <rect x="175" y="138" width="13" height="26" rx="6" fill="#FDE0D4" />
+          </svg>
+
+          <!-- Kartu ID Desainer Mini (Terinspirasi dari kartu identitas di ilustrasi) -->
+          <div class="-mt-8 z-20 bg-white border-2 border-cobalt rounded-2xl shadow-lg px-4 py-2.5 flex items-center gap-3 max-w-xs">
+            <div class="w-9 h-9 rounded-xl bg-cobalt text-sunny flex items-center justify-center font-bold text-sm shrink-0">
+              ID
+            </div>
+            <div class="text-left leading-tight">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-mint-aqua">Kartu Identitas Kreator</p>
+              <p id="heroCardName" class="text-sm font-bold text-cobalt">Neilla — Visual & Brand Designer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Sambutan, Deskripsi & Tombol Lihat Karya -->
+        <div class="md:col-span-7 space-y-5 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint-pale border border-mint-aqua text-cobalt text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-sage animate-ping"></span>
+            <span>Tersedia untuk Proyek Ilustrasi & Branding</span>
+          </div>
+
+          <h1 id="heroHeadline" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cobalt leading-snug">
+            Merangkai Cerita Visual Penuh Warna & Karakter yang Berkesan
+          </h1>
+
+          <p id="heroBio" class="text-sm sm:text-base text-cobalt/80 leading-relaxed">
+            Halo! Saya <strong class="text-cobalt font-semibold">Neilla</strong>, seorang desainer grafis dan ilustrator yang memadukan kehangatan ilustrasi bergaya buku cerita dengan identitas visual modern. Jelajahi setiap folder karya berdasarkan kategori di bawah ini.
+          </p>
+
+          <!-- Tag Keahlian -->
+          <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+            <span class="px-3.5 py-1.5 rounded-full bg-sunny/60 border border-sunny text-cobalt text-xs font-semibold">✨ Ilustrasi Karakter</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-rose-soft border border-rose-pastel text-cobalt text-xs font-semibold">🎨 Brand Identity</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-mint-pale border border-mint-aqua text-cobalt text-xs font-semibold">📦 Packaging & Merch</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-cream-sky border border-cobalt/20 text-cobalt text-xs font-semibold">📱 Konten Sosial Media</span>
+          </div>
+
+          <!-- Tombol Aksi -->
+          <div class="pt-3 flex flex-wrap justify-center md:justify-start gap-3">
+            <a href="#portofolio" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cobalt text-sunny font-bold text-sm sm:text-base shadow-lg hover:bg-cobalt-light hover:-translate-y-0.5 transition">
+              <span>Lihat Karya Desain</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button onclick="openAdminDrawer()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white text-cobalt border-2 border-cobalt/20 font-semibold text-sm hover:border-cobalt hover:bg-sunny/30 transition cursor-pointer">
+              <span>+ Tambah Karya (Admin)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTERACTIVE PORTFOLIO SECTION (CATEGORIES + INTERACTIVE FOLDERS)   -->
+  <!-- ===================================================================== -->
+  <main id="portofolio" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+    <!-- Header Section -->
+    <div class="text-center max-w-2xl mx-auto mb-8 reveal-item">
+      <span class="inline-block px-4 py-1 rounded-full bg-rose-soft border border-rose-pastel text-cobalt text-xs font-bold uppercase tracking-wider mb-2">
+        Galeri Interaktif
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-cobalt">
+        Eksplorasi Folder & Karya Desain
+      </h2>
+      <p class="text-sm sm:text-base text-cobalt/75 mt-2">
+        Pilih kategori di bawah ini. Kategori dengan banyak desain dikelompokkan ke dalam <strong class="text-cobalt">Folder Interaktif</strong> yang dapat kamu klik dan buka isinya.
+      </p>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div id="categoryFilterBar" class="flex flex-wrap items-center justify-center gap-2.5 mb-8 reveal-item" role="tablist" aria-label="Filter Kategori Karya">
+      <!-- Tombol kategori dirender secara dinamis dari JSON -->
+    </div>
+
+    <!-- Breadcrumb Bar (Muncul ketika folder dibuka) -->
+    <div id="folderBreadcrumbBar" class="hidden mb-6 bg-white/95 border-2 border-sunny rounded-2xl p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center flex-wrap gap-2 text-sm">
+        <button onclick="closeFolderView()" class="font-semibold text-cobalt/70 hover:text-cobalt underline cursor-pointer">
+          Portofolio
+        </button>
+        <span class="text-cobalt/40">/</span>
+        <span id="breadcrumbCategory" class="font-semibold text-mint-aqua bg-mint-pale px-2.5 py-0.5 rounded-full text-xs">
+          Kategori
+        </span>
+        <span class="text-cobalt/40">/</span>
+        <span id="breadcrumbFolderName" class="font-bold text-cobalt">
+          Nama Folder
+        </span>
+      </div>
+
+      <button onclick="closeFolderView()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-cobalt text-sunny text-xs sm:text-sm font-bold hover:bg-cobalt-light transition shadow cursor-pointer self-start sm:self-auto">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Kembali ke Daftar Folder</span>
+      </button>
+    </div>
+
+    <!-- Deskripsi Singkat Folder yang Sedang Dibuka -->
+    <div id="activeFolderBanner" class="hidden mb-8 bg-gradient-to-r from-sunny-soft via-white to-rose-soft border-2 border-mint-aqua rounded-3xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xl">📂</span>
+            <h3 id="activeFolderTitle" class="text-xl sm:text-2xl font-extrabold text-cobalt">Judul Folder</h3>
+          </div>
+          <p id="activeFolderDesc" class="text-sm text-cobalt/80">Deskripsi proyek folder.</p>
+        </div>
+        <div class="shrink-0">
+          <span id="activeFolderCountBadge" class="inline-block px-4 py-2 rounded-2xl bg-cobalt text-sunny font-bold text-xs sm:text-sm shadow">
+            0 File Desain
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid Utama: Menampilkan Folder Interaktif & Karya Satuan (atau Isi Folder) -->
+    <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Kartu Folder dan Karya dirender via JavaScript -->
+    </div>
+
+    <!-- Empty State jika kategori kosong -->
+    <div id="emptyState" class="hidden text-center py-14 bg-white/80 rounded-3xl border-2 border-dashed border-mint-aqua">
+      <div class="text-4xl mb-3">🎨</div>
+      <h3 class="text-lg font-bold text-cobalt">Belum ada karya di kategori ini</h3>
+      <p class="text-sm text-cobalt/70 mt-1 mb-4">Gunakan tombol Admin Mode untuk menambahkan folder atau karya baru tanpa coding.</p>
+      <button onclick="openAdminDrawer()" class="px-5 py-2.5 rounded-full bg-cobalt text-sunny text-sm font-bold shadow hover:bg-cobalt-light transition cursor-pointer">
+        + Tambah Karya Sekarang
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. TENTANG & ALUR UPDATE GITHUB + PYTHON (WORKFLOW INFO)              -->
+  <!-- ===================================================================== -->
+  <section id="tentang" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 reveal-item">
+    <div class="bg-white/90 rounded-3xl border-2 border-rose-pastel p-6 sm:p-8 md:p-10 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sunny/70 text-cobalt text-xs font-bold uppercase tracking-wider">
+          Tentang & Arsitektur Portofolio
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-cobalt">
+          Update Karya Terbaru Tanpa Perlu Ubah Coding HTML
+        </h2>
+        <p class="text-sm sm:text-base text-cobalt/80 leading-relaxed">
+          Seluruh daftar kategori, folder proyek, dan file gambar di web ini membaca data terstruktur dari file <code class="px-2 py-0.5 rounded bg-mint-pale text-cobalt font-semibold text-xs">data/portfolio.json</code>. Kamu dapat memperbaruinya kapan saja lewat dua cara mudah:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-cream-sky border border-mint-aqua">
+            <div class="w-9 h-9 rounded-xl bg-cobalt text-sunny flex items-center justify-center font-bold mb-2.5">1</div>
+            <h3 class="font-bold text-cobalt text-sm">Panel Admin Visual (Tanpa Kode)</h3>
+            <p class="text-xs text-cobalt/75 mt-1 leading-relaxed">
+              Klik <strong>Admin Mode</strong> di pojok kanan atas, tambahkan folder atau karya baru lewat formulir visual, lalu klik <strong>Export portfolio.json</strong> dan unggah ke repositori GitHub kamu.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-soft/60 border border-rose-pastel">
+            <div class="w-9 h-9 rounded-xl bg-cobalt text-sunny flex items-center justify-center font-bold mb-2.5">2</div>
+            <h3 class="font-bold text-cobalt text-sm">Otomasi Skrip Python + GitHub</h3>
+            <p class="text-xs text-cobalt/75 mt-1 leading-relaxed">
+              Cukup taruh file gambar baru ke dalam sub-folder lokal di komputer, jalankan skrip Python (tersedia di panel Admin), dan file <code class="font-semibold">portfolio.json</code> otomatis diperbarui!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Ringkasan Statistik Karya -->
+      <div class="lg:col-span-5 bg-cobalt text-white rounded-3xl p-6 sm:p-7 relative overflow-hidden shadow-xl">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-cobalt-light opacity-60"></div>
+        <div class="absolute -left-8 -bottom-8 w-28 h-28 rounded-full bg-mint-aqua opacity-20"></div>
+        <h3 class="text-lg font-bold text-sunny mb-4 relative z-10">Ringkasan Arsip Studio</h3>
+        <div class="grid grid-cols-2 gap-4 relative z-10">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+            <p id="statCategories" class="text-2xl sm:text-3xl font-extrabold text-sunny">4</p>
+            <p class="text-xs text-white/80 mt-0.5">Kategori Desain</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+            <p id="statFolders" class="text-2xl sm:text-3xl font-extrabold text-mint-soft">4</p>
+            <p class="text-xs text-white/80 mt-0.5">Folder Proyek</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 col-span-2 flex items-center justify-between">
+            <div>
+              <p id="statTotalArtworks" class="text-2xl sm:text-3xl font-extrabold text-rose-pastel">14</p>
+              <p class="text-xs text-white/80 mt-0.5">Total Karya Tersimpan</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-sunny text-cobalt text-xs font-bold">Siap GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. BOTTOM BOTANICAL FOOTER (LUSH PASTEL FLOWERS & CONTACT LINKS)      -->
+  <!-- ===================================================================== -->
+  <footer id="kontak" class="mt-12 relative pt-8">
+    <!-- Kotak Kontak & Sosial Media -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-20 text-center">
+      <div class="bg-white/95 backdrop-blur-sm border-2 border-mint-aqua rounded-3xl p-6 sm:p-8 shadow-xl">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-mint-pale text-cobalt text-xs font-bold uppercase tracking-wider mb-2">
+          Mari Berkolaborasi
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-cobalt">
+          Tertarik Membuat Proyek Visual Bersama?
+        </h2>
+        <p class="text-sm sm:text-base text-cobalt/75 mt-2 max-w-xl mx-auto">
+          Hubungi saya untuk diskusi ilustrasi buku, identitas merek, desain kemasan, maupun kebutuhan visual kreatif lainnya.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+          <a href="mailto:halo.neilla@designstudio.id" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-cobalt text-sunny font-bold text-sm hover:bg-cobalt-light transition shadow-md">
+            <span>✉️ halo.neilla@designstudio.id</span>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-sunny text-cobalt font-bold text-sm hover:bg-sunny-lime transition shadow-sm border border-cobalt/15">
+            <span>🐙 GitHub Portfolio</span>
+          </a>
+          <a href="#beranda" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-rose-soft text-cobalt font-bold text-sm hover:bg-rose-pastel/60 transition border border-rose-pastel">
+            <span>⬆️ Kembali ke Atas</span>
+          </a>
+        </div>
+
+        <p class="text-xs text-cobalt/60 mt-6">
+          © 2026 Neilla's Design Portfolio. Dibuat dengan cinta, palet pastel teater dongeng, dan font Poppins.
+        </p>
+      </div>
+    </div>
+
+    <!-- Ilustrasi Bunga Pastel Berlapis di Bagian Bawah (Terinspirasi dari bagian bawah referensi) -->
+    <div class="w-full overflow-hidden -mt-8 sm:-mt-12 relative z-10 pointer-events-none select-none" aria-hidden="true">
+      <svg viewBox="0 0 1200 190" class="w-full h-auto block" preserveAspectRatio="xMidYMax slice">
+        <!-- Daun Hijau Sage Latar Belakang -->
+        <g fill="#8BC37A">
+          <ellipse cx="140" cy="165" rx="75" ry="28" transform="rotate(-22 140 165)" />
+          <ellipse cx="290" cy="160" rx="85" ry="30" transform="rotate(18 290 160)" />
+          <ellipse cx="470" cy="155" rx="90" ry="32" transform="rotate(-15 470 155)" />
+          <ellipse cx="730" cy="155" rx="90" ry="32" transform="rotate(15 730 155)" />
+          <ellipse cx="910" cy="160" rx="85" ry="30" transform="rotate(-18 910 160)" />
+          <ellipse cx="1060" cy="165" rx="75" ry="28" transform="rotate(22 1060 165)" />
+        </g>
+        <g fill="#5E964E" opacity="0.65">
+          <ellipse cx="215" cy="175" rx="65" ry="22" transform="rotate(-10 215 175)" />
+          <ellipse cx="535" cy="175" rx="70" ry="24" transform="rotate(25 535 175)" />
+          <ellipse cx="665" cy="175" rx="70" ry="24" transform="rotate(-25 665 175)" />
+          <ellipse cx="985" cy="175" rx="65" ry="22" transform="rotate(10 985 175)" />
+        </g>
+
+        <!-- Bunga Biru Muda Kiri & Kanan -->
+        <g transform="translate(130, 128)">
+          <g fill="#B8EAE4" stroke="#7CCBC4" stroke-width="2">
+            <ellipse cx="0" cy="-34" rx="14" ry="28" />
+            <ellipse cx="0" cy="34" rx="14" ry="28" />
+            <ellipse cx="-34" cy="0" rx="28" ry="14" />
+            <ellipse cx="34" cy="0" rx="28" ry="14" />
+            <ellipse cx="-24" cy="-24" rx="14" ry="26" transform="rotate(-45 -24 -24)" />
+            <ellipse cx="24" cy="24" rx="14" ry="26" transform="rotate(-45 24 24)" />
+            <ellipse cx="24" cy="-24" rx="14" ry="26" transform="rotate(45 24 -24)" />
+            <ellipse cx="-24" cy="24" rx="14" ry="26" transform="rotate(45 -24 24)" />
+          </g>
+          <circle cx="0" cy="0" r="16" fill="#F6DF4B" />
+        </g>
+
+        <g transform="translate(1070, 128)">
+          <g fill="#B8EAE4" stroke="#7CCBC4" stroke-width="2">
+            <ellipse cx="0" cy="-34" rx="14" ry="28" />
+            <ellipse cx="0" cy="34" rx="14" ry="28" />
+            <ellipse cx="-34" cy="0" rx="28" ry="14" />
+            <ellipse cx="34" cy="0" rx="28" ry="14" />
+            <ellipse cx="-24" cy="-24" rx="14" ry="26" transform="rotate(-45 -24 -24)" />
+            <ellipse cx="24" cy="24" rx="14" ry="26" transform="rotate(-45 24 24)" />
+            <ellipse cx="24" cy="-24" rx="14" ry="26" transform="rotate(45 24 -24)" />
+            <ellipse cx="-24" cy="24" rx="14" ry="26" transform="rotate(45 -24 24)" />
+          </g>
+          <circle cx="0" cy="0" r="16" fill="#F6DF4B" />
+        </g>
+
+        <!-- Bunga Daisy Kuning-Krem Kiri & Kanan -->
+        <g transform="translate(365, 132)">
+          <g fill="#FFF9C4" stroke="#F6DF4B" stroke-width="2.5">
+            <ellipse cx="0" cy="-38" rx="14" ry="30" />
+            <ellipse cx="0" cy="38" rx="14" ry="30" />
+            <ellipse cx="-38" cy="0" rx="30" ry="14" />
+            <ellipse cx="38" cy="0" rx="30" ry="14" />
+            <ellipse cx="-27" cy="-27" rx="14" ry="28" transform="rotate(-45 -27 -27)" />
+            <ellipse cx="27" cy="27" rx="14" ry="28" transform="rotate(-45 27 27)" />
+            <ellipse cx="27" cy="-27" rx="14" ry="28" transform="rotate(45 27 -27)" />
+            <ellipse cx="-27" cy="27" rx="14" ry="28" transform="rotate(45 -27 27)" />
+          </g>
+          <circle cx="0" cy="0" r="18" fill="#E8EE63" stroke="#D4B820" stroke-width="2" />
+        </g>
+
+        <g transform="translate(835, 132)">
+          <g fill="#FFF9C4" stroke="#F6DF4B" stroke-width="2.5">
+            <ellipse cx="0" cy="-38" rx="14" ry="30" />
+            <ellipse cx="0" cy="38" rx="14" ry="30" />
+            <ellipse cx="-38" cy="0" rx="30" ry="14" />
+            <ellipse cx="38" cy="0" rx="30" ry="14" />
+            <ellipse cx="-27" cy="-27" rx="14" ry="28" transform="rotate(-45 -27 -27)" />
+            <ellipse cx="27" cy="27" rx="14" ry="28" transform="rotate(-45 27 27)" />
+            <ellipse cx="27" cy="-27" rx="14" ry="28" transform="rotate(45 27 -27)" />
+            <ellipse cx="-27" cy="27" rx="14" ry="28" transform="rotate(45 -27 27)" />
+          </g>
+          <circle cx="0" cy="0" r="18" fill="#E8EE63" stroke="#D4B820" stroke-width="2" />
+        </g>
+
+        <!-- Bunga Gerbera Daisy Pink Besar di Tengah (Centerpiece) -->
+        <g transform="translate(600, 135)">
+          <g fill="#FDE8EE" stroke="#F4A2B8" stroke-width="2">
+            <ellipse cx="0" cy="-48" rx="13" ry="36" />
+            <ellipse cx="0" cy="48" rx="13" ry="36" />
+            <ellipse cx="-48" cy="0" rx="36" ry="13" />
+            <ellipse cx="48" cy="0" rx="36" ry="13" />
+            <ellipse cx="-34" cy="-34" rx="13" ry="34" transform="rotate(-45 -34 -34)" />
+            <ellipse cx="34" cy="34" rx="13" ry="34" transform="rotate(-45 34 34)" />
+            <ellipse cx="34" cy="-34" rx="13" ry="34" transform="rotate(45 34 -34)" />
+            <ellipse cx="-34" cy="34" rx="13" ry="34" transform="rotate(45 -34 34)" />
+            <ellipse cx="-18" cy="-44" rx="11" ry="32" transform="rotate(-22 -18 -44)" />
+            <ellipse cx="18" cy="-44" rx="11" ry="32" transform="rotate(22 18 -44)" />
+            <ellipse cx="-44" cy="-18" rx="32" ry="11" transform="rotate(-22 -44 -18)" />
+            <ellipse cx="44" cy="-18" rx="32" ry="11" transform="rotate(22 44 -18)" />
+          </g>
+          <circle cx="0" cy="0" r="22" fill="#EC8BA8" />
+          <circle cx="0" cy="0" r="12" fill="#B86B77" />
+        </g>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 6. LIGHTBOX ARTWORK VIEWER MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-cobalt-dark/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="bg-cream-warm border-3 border-sunny rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative flex flex-col">
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-mint-soft bg-white/90 sticky top-0 z-10">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="lightboxCategoryBadge" class="px-3 py-1 rounded-full bg-mint-pale text-cobalt text-xs font-bold">
+            Kategori
+          </span>
+          <span id="lightboxFolderBadge" class="hidden px-3 py-1 rounded-full bg-sunny/60 text-cobalt text-xs font-semibold">
+            📂 Nama Folder
+          </span>
+        </div>
+        <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-rose-soft text-cobalt hover:bg-rose-pastel font-bold flex items-center justify-center transition cursor-pointer" aria-label="Tutup Pratinjau">
+          ✕
+        </button>
+      </div>
+
+      <!-- Area Gambar / Karya Desain -->
+      <div class="p-4 sm:p-6 bg-cream-sky flex items-center justify-center relative min-h-[260px] sm:min-h-[360px]">
+        <!-- Tombol Previous -->
+        <button id="lightboxPrevBtn" onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-5 z-10 w-11 h-11 rounded-full bg-white/95 border-2 border-cobalt text-cobalt hover:bg-sunny shadow-lg flex items-center justify-center font-bold transition cursor-pointer" aria-label="Karya Sebelumnya">
+          ‹
+        </button>
+
+        <!-- Kontainer Pratinjau (Mendukung URL Gambar maupun Ilustrasi SVG Bawaan) -->
+        <div id="lightboxMediaContainer" class="w-full max-w-2xl rounded-2xl overflow-hidden shadow-lg border-2 border-white bg-white flex items-center justify-center">
+        </div>
+
+        <!-- Tombol Next -->
+        <button id="lightboxNextBtn" onclick="navigateLightbox(1)" class="absolute right-3 sm:right-5 z-10 w-11 h-11 rounded-full bg-white/95 border-2 border-cobalt text-cobalt hover:bg-sunny shadow-lg flex items-center justify-center font-bold transition cursor-pointer" aria-label="Karya Berikutnya">
+          ›
+        </button>
+      </div>
+
+      <!-- Detail Informasi Karya -->
+      <div class="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5">
+            <h3 id="lightboxTitle" class="text-xl sm:text-2xl font-extrabold text-cobalt">Judul Karya</h3>
+            <span id="lightboxYear" class="px-2.5 py-0.5 rounded-full bg-cobalt text-sunny text-xs font-bold">2026</span>
+          </div>
+          <p id="lightboxDescription" class="text-sm text-cobalt/80 leading-relaxed">
+            Deskripsi detail karya desain.
+          </p>
+        </div>
+        <div class="shrink-0 text-right">
+          <span id="lightboxCounter" class="inline-block px-3.5 py-1.5 rounded-full bg-mint-pale text-cobalt text-xs font-bold">
+            1 dari 1
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. ADMIN MODE DRAWER (NO-CODE PORTFOLIO MANAGER + JSON & PYTHON)      -->
+  <!-- ===================================================================== -->
+  <div id="adminDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-cobalt-dark/60 backdrop-blur-sm flex justify-end">
+    <div class="bg-cream-warm w-full max-w-xl h-full overflow-y-auto shadow-2xl border-l-4 border-sunny flex flex-col">
+      <!-- Header Admin -->
+      <div class="p-5 bg-cobalt text-white flex items-center justify-between sticky top-0 z-20">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-sunny font-bold">Mode Pengelola Tanpa Coding</span>
+          <h2 class="text-lg sm:text-xl font-extrabold">Admin Studio Portofolio</h2>
+        </div>
+        <button onclick="closeAdminDrawer()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Navigasi Admin -->
+      <div class="px-5 pt-4 bg-white border-b border-mint-soft flex gap-2 overflow-x-auto">
+        <button onclick="switchAdminTab('addArtwork')" id="tabBtn-addArtwork" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-sunny text-cobalt border-t-2 border-x-2 border-cobalt/15 cursor-pointer">
+          + Tambah Karya
+        </button>
+        <button onclick="switchAdminTab('addFolder')" id="tabBtn-addFolder" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-cobalt/70 hover:text-cobalt cursor-pointer">
+          + Buat Folder / Kategori
+        </button>
+        <button onclick="switchAdminTab('githubPython')" id="tabBtn-githubPython" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-cobalt/70 hover:text-cobalt cursor-pointer">
+          GitHub & Python Sync
+        </button>
+      </div>
+
+      <!-- Konten Tab Admin -->
+      <div class="p-5 sm:p-6 space-y-6 flex-1">
+        <!-- Notifikasi Sukses di Dalam Admin -->
+        <div id="adminToast" class="hidden p-3.5 rounded-2xl bg-sage/25 border border-sage text-cobalt text-xs font-semibold flex items-center justify-between">
+          <span id="adminToastText">Berhasil diperbarui!</span>
+          <button onclick="hideAdminToast()" class="font-bold ml-2">✕</button>
+        </div>
+
+        <!-- TAB 1: TAMBAH KARYA BARU -->
+        <form id="formAddArtwork" onsubmit="handleAddArtwork(event)" class="space-y-4">
+          <div class="bg-white p-4 rounded-2xl border border-mint-aqua space-y-3.5 shadow-sm">
+            <h3 class="font-bold text-cobalt text-sm">Unggah / Tambahkan Desain Baru</h3>
+
+            <div>
+              <label class="block text-xs font-bold text-cobalt mb-1">Judul Karya Desain *</label>
+              <input type="text" id="artTitleInput" required placeholder="Contoh: Poster Teater Dongeng Musim Semi" class="w-full px-3.5 py-2.5 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cobalt mb-1">Pilih Kategori *</label>
+                <select id="artCategorySelect" onchange="updateAdminFolderDropdown()" class="w-full px-3.5 py-2.5 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt">
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cobalt mb-1">Simpan ke Dalam Folder</label>
+                <select id="artFolderSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt">
+                  <option value="">-- Karya Satuan (Tanpa Folder) --</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cobalt mb-1">Sumber Gambar (Upload Lokal atau URL GitHub)</label>
+              <input type="file" id="artFileUpload" accept="image/*" onchange="handleLocalImagePreview(event)" class="w-full text-xs text-cobalt file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-sunny file:text-cobalt hover:file:bg-sunny-lime cursor-pointer mb-2" />
+              <input type="text" id="artImageUrlInput" placeholder="Atau tempel URL gambar, misal: ./assets/karya-baru.jpg" class="w-full px-3.5 py-2 rounded-xl border border-mint-aqua bg-cream-warm text-xs focus:outline-none focus:border-cobalt" />
+              <p class="text-[11px] text-cobalt/65 mt-1">Jika memilih file dari komputer, pratinjau langsung tampil di web. Untuk GitHub, taruh file gambar di folder <code class="font-semibold">assets/</code>.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cobalt mb-1">Tahun</label>
+                <input type="text" id="artYearInput" value="2026" class="w-full px-3.5 py-2 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-cobalt mb-1">Deskripsi Singkat</label>
+                <input type="text" id="artDescInput" placeholder="Konsep warna pastel, media ilustrasi, dll." class="w-full px-3.5 py-2 rounded-xl border border-mint-aqua bg-cream-warm text-sm focus:outline-none focus:border-cobalt" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-full bg-cobalt text-sunny font-bold text-sm hover:bg-cobalt-light transition shadow-md cursor-pointer">
+              + Simpan Karya ke Portofolio
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: BUAT FOLDER BARU & KATEGORI BARU -->
+        <div id="panelAddFolder" class="hidden space-y-5">
+          <!-- Form Buat Folder -->
+          <form onsubmit="handleAddFolder(event)" class="bg-white p-4 rounded-2xl border border-mint-aqua space-y-3 shadow-sm">
+            <h3 class="font-bold text-cobalt text-sm">Buat Folder Proyek Baru (Untuk Banyak File)</h3>
+            <div>
+              <label class="block text-xs font-bold text-cobalt mb-1">Nama Folder *</label>
+              <input type="text" id="newFolderName" required placeholder="Contoh: Seri Maskot & Stiker 2026" class="w-full px-3.5 py-2 rounded-xl border border-mint-aqua bg-cream-warm text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cobalt mb-1">Kategori Induk *</label>
+                <select id="newFolderCategory" class="w-full px-3.5 py-2 rounded-xl border border-mint-aqua bg-cream-warm text-sm"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cobalt mb-1">Warna Tab Folder</label>
+                <select id="newFolderColor" class="w-full px-3.5 py-2 rounded-xl border border-mint-aqua bg-cream-warm text-sm">
+                  <option value="sunny">Kuning Emas (#F6DF4B)</option>
+                  <option value="rose">Pink Pastel (#F4A2B8)</option>
+                  <option value="mint">Mint Aqua (#7CCBC4)</option>
+                  <option value="cobalt">Biru Royal (#2A4AB0)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-cobalt mb-1">Deskripsi Folder</label>
+              <input type="text" id="newFolderDesc" placeholder="Kumpulan file desain untuk proyek ini..." class="w-full px-3.5 py-2 rounded-xl border border-mint-aqua bg-cream-warm text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-full bg-sunny text-cobalt font-bold text-sm hover:bg-sunny-lime transition shadow cursor-pointer">
+              📂 Buat Folder Sekarang
+            </button>
+          </form>
+
+          <!-- Form Buat Kategori Baru -->
+          <form onsubmit="handleAddCategory(event)" class="bg-white p-4 rounded-2xl border border-rose-pastel space-y-3 shadow-sm">
+            <h3 class="font-bold text-cobalt text-sm">Tambah Kategori Desain Baru</h3>
+            <div class="flex gap-2">
+              <input type="text" id="newCategoryName" required placeholder="Contoh: UI/UX & Web Design" class="flex-1 px-3.5 py-2 rounded-xl border border-rose-pastel bg-cream-warm text-sm" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-cobalt text-sunny font-bold text-xs sm:text-sm hover:bg-cobalt-light transition cursor-pointer">
+                Tambah
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: EXPORT JSON & SKRIP PYTHON UNTUK GITHUB -->
+        <div id="panelGithubPython" class="hidden space-y-4">
+          <div class="bg-white p-4 rounded-2xl border border-mint-aqua space-y-3 shadow-sm">
+            <h3 class="font-bold text-cobalt text-sm">1. Unduh File Database (portfolio.json)</h3>
+            <p class="text-xs text-cobalt/75 leading-relaxed">
+              Setelah menambah folder atau karya di Admin Mode, unduh file <code class="font-semibold">portfolio.json</code> ini dan letakkan di folder <code class="font-semibold">data/portfolio.json</code> pada repositori GitHub kamu.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportPortfolioJson()" class="px-4 py-2.5 rounded-full bg-cobalt text-sunny text-xs font-bold hover:bg-cobalt-light transition shadow cursor-pointer">
+                ⬇️ Export portfolio.json
+              </button>
+              <button onclick="resetToDefaultData()" class="px-4 py-2.5 rounded-full bg-rose-soft text-cobalt text-xs font-semibold hover:bg-rose-pastel/60 transition cursor-pointer">
+                🔄 Reset ke Data Awal
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-cobalt text-white p-4 rounded-2xl space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sunny text-xs sm:text-sm">2. Skrip Python Otomatis (update_portfolio.py)</h3>
+              <button onclick="copyPythonScript()" class="px-3 py-1 rounded-full bg-sunny text-cobalt text-[11px] font-bold hover:bg-sunny-lime cursor-pointer">
+                Salin Kode Python
+              </button>
+            </div>
+            <p class="text-[11px] text-white/80 leading-relaxed">
+              Simpan skrip Python ini di root repositori GitHub kamu. Cukup masukkan gambar ke folder <code class="text-sunny">karya/Nama_Kategori/Nama_Folder/</code> lalu jalankan <code class="text-sunny">python update_portfolio.py</code>.
+            </p>
+            <pre id="pythonScriptBlock" class="bg-cobalt-dark/90 p-3 rounded-xl text-[11px] text-mint-soft overflow-x-auto leading-relaxed">import os, json
+
+# Struktur folder: karya/&lt;Kategori&gt;/&lt;Nama_Folder&gt;/gambar.png
+BASE_DIR = "karya"
+OUTPUT_JSON = "data/portfolio.json"
+
+os.makedirs("data", exist_ok=True)
+data = {"categories": ["Semua Kategori"], "folders": [], "artworks": []}
+colors = ["sunny", "rose", "mint", "cobalt"]
+
+if os.path.exists(BASE_DIR):
+    for idx_c, cat in enumerate(sorted(os.listdir(BASE_DIR))):
+        cat_path = os.path.join(BASE_DIR, cat)
+        if not os.path.isdir(cat_path): continue
+        data["categories"].append(cat)
+        for idx_f, item in enumerate(sorted(os.listdir(cat_path))):
+            item_path = os.path.join(cat_path, item)
+            if os.path.isdir(item_path):
+                folder_id = f"fld-{idx_c}-{idx_f}"
+                data["folders"].append({
+                    "id": folder_id, "name": item, "category": cat,
+                    "color": colors[(idx_c + idx_f) % 4],
+                    "description": f"Koleksi karya desain {item}"
+                })
+                for img in sorted(os.listdir(item_path)):
+                    if img.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                        data["artworks"].append({
+                            "id": f"art-{folder_id}-{img}",
+                            "title": os.path.splitext(img)[0].replace("_", " ").title(),
+                            "category": cat, "folderId": folder_id,
+                            "year": "2026", "description": f"Karya dari folder {item}",
+                            "imageUrl": f"./karya/{cat}/{item}/{img}"
+                        })
+
+with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=2, ensure_ascii=False)
+print("Sukses memperbarui data/portfolio.json!")</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & DATA ARCHITECTURE                      -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Generator Ilustrasi SVG Kustom Bawaan (Data URI / Inline SVG)
+     * Digunakan sebagai sampel karya desain kaya warna yang sesuai tema storybook
+     * sehingga tampil memukau tanpa ketergantungan gambar eksternal.
+     */
+    function createStorybookSvgArtwork(variant) {
+      const artworks = {
+        char_neilla: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#E6F7F5"/>
+          <rect x="24" y="24" width="552" height="402" rx="28" fill="#FFFDF5" stroke="#7CCBC4" stroke-width="6"/>
+          <path d="M180,426 L180,140 L300,65 L420,140 L420,426 Z" fill="#F6DF4B"/>
+          <path d="M200,426 L200,152 L300,88 L400,152 L400,426 Z" fill="#1D3587"/>
+          <circle cx="300" cy="215" r="54" fill="#FDE0D4"/>
+          <path d="M242,205 C242,140 358,140 358,205 Z" fill="#EC8BA8"/>
+          <path d="M254,195 C254,148 346,148 346,195 Z" fill="#FFFDF5"/>
+          <circle cx="280" cy="215" r="16" fill="none" stroke="#D9536F" stroke-width="4"/>
+          <circle cx="320" cy="215" r="16" fill="none" stroke="#D9536F" stroke-width="4"/>
+          <path d="M235,426 L252,285 L348,285 L365,426 Z" fill="#F6DF4B"/>
+          <circle cx="115" cy="120" r="24" fill="#F4A2B8" opacity="0.75"/>
+          <circle cx="485" cy="120" r="24" fill="#B8EAE4"/>
+          <text x="300" y="54" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="18">KARAKTER UTAMA: NEILLA</text>
+        </svg>`,
+
+        char_chibi: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#FDE8EE"/>
+          <circle cx="160" cy="230" r="95" fill="#FFF9C4" stroke="#F6DF4B" stroke-width="5"/>
+          <circle cx="440" cy="230" r="95" fill="#E6F7F5" stroke="#7CCBC4" stroke-width="5"/>
+          <circle cx="160" cy="215" r="42" fill="#FDE0D4"/>
+          <path d="M118,205 C118,160 202,160 202,205 Z" fill="#2A4AB0"/>
+          <circle cx="146" cy="215" r="5" fill="#1D3587"/><circle cx="174" cy="215" r="5" fill="#1D3587"/>
+          <path d="M152,230 Q160,238 168,230" stroke="#EC8BA8" stroke-width="3" fill="none"/>
+          <circle cx="440" cy="215" r="42" fill="#FDE0D4"/>
+          <path d="M398,205 C398,160 482,160 482,205 Z" fill="#EC8BA8"/>
+          <circle cx="426" cy="215" r="5" fill="#1D3587"/><circle cx="454" cy="215" r="5" fill="#1D3587"/>
+          <path d="M432,230 Q440,238 448,230" stroke="#1D3587" stroke-width="3" fill="none"/>
+          <rect x="170" y="42" width="260" height="46" rx="23" fill="#1D3587"/>
+          <text x="300" y="71" text-anchor="middle" fill="#F6DF4B" font-family="Poppins,sans-serif" font-weight="700" font-size="16">EKSPRESI CHIBI &amp; MASKOT</text>
+        </svg>`,
+
+        char_botanical: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#FFFDF5"/>
+          <circle cx="300" cy="225" r="150" fill="#B8EAE4" opacity="0.45"/>
+          <g transform="translate(300,225)">
+            <ellipse cx="0" cy="-75" rx="22" ry="55" fill="#F4A2B8"/>
+            <ellipse cx="0" cy="75" rx="22" ry="55" fill="#F4A2B8"/>
+            <ellipse cx="-75" cy="0" rx="55" ry="22" fill="#F4A2B8"/>
+            <ellipse cx="75" cy="0" rx="55" ry="22" fill="#F4A2B8"/>
+            <ellipse cx="-52" cy="-52" rx="22" ry="52" transform="rotate(-45 -52 -52)" fill="#FDE8EE"/>
+            <ellipse cx="52" cy="52" rx="22" ry="52" transform="rotate(-45 52 52)" fill="#FDE8EE"/>
+            <ellipse cx="52" cy="-52" rx="22" ry="52" transform="rotate(45 52 -52)" fill="#FDE8EE"/>
+            <ellipse cx="-52" cy="52" rx="22" ry="52" transform="rotate(45 -52 52)" fill="#FDE8EE"/>
+            <circle cx="0" cy="0" r="34" fill="#F6DF4B" stroke="#1D3587" stroke-width="4"/>
+          </g>
+          <text x="300" y="415" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="700" font-size="17">STUDI FLORA STORYBOOK PASTEL</text>
+        </svg>`,
+
+        char_stage: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#F2F7FB"/>
+          <path d="M0,0 L210,0 C180,150 90,230 0,270 Z" fill="#1D3587"/>
+          <path d="M600,0 L390,0 C420,150 510,230 600,270 Z" fill="#1D3587"/>
+          <rect x="135" y="120" width="330" height="90" rx="45" fill="#F6DF4B" stroke="#1D3587" stroke-width="4"/>
+          <text x="300" y="173" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="24">PANGGUNG DONGENG</text>
+          <path d="M60,30 Q300,130 540,30" stroke="#F4A2B8" stroke-width="10" fill="none"/>
+          <rect x="170" y="255" width="260" height="130" rx="20" fill="#FFFDF5" stroke="#7CCBC4" stroke-width="4"/>
+          <text x="300" y="325" text-anchor="middle" fill="#2A4AB0" font-family="Poppins,sans-serif" font-weight="600" font-size="15">Konsep Latar Teater &amp; Chandelier</text>
+        </svg>`,
+
+        brand_idcard: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#E6F7F5"/>
+          <rect x="95" y="85" width="410" height="270" rx="26" fill="#FFFFFF" stroke="#1D3587" stroke-width="4"/>
+          <path d="M95,111 C95,96 107,85 121,85 L479,85 C493,85 505,96 505,111 L505,195 L95,195 Z" fill="#2A4AB0"/>
+          <path d="M95,195 L505,195 L505,329 C505,343 493,355 479,355 L121,355 C107,355 95,343 95,329 Z" fill="#FFF9C4"/>
+          <rect x="130" y="135" width="52" height="38" rx="8" fill="#F6DF4B"/>
+          <text x="200" y="148" fill="#FFFFFF" font-family="Poppins,sans-serif" font-weight="700" font-size="17">KARTU IDENTITAS KREATIF</text>
+          <text x="200" y="170" fill="#B8EAE4" font-family="Poppins,sans-serif" font-size="13">Sistem Identitas Visual Studio</text>
+          <rect x="405" y="122" width="68" height="84" rx="12" fill="#F4A2B8" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="439" cy="154" r="16" fill="#FDE0D4"/>
+          <text x="130" y="245" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="700" font-size="16">Nama : Neilla Studio</text>
+          <text x="130" y="275" fill="#1D3587" font-family="Poppins,sans-serif" font-size="14">Divisi : Visual &amp; Character Branding</text>
+          <text x="130" y="305" fill="#2A4AB0" font-family="Poppins,sans-serif" font-weight="600" font-size="14">Palet : Cobalt, Sunny Gold &amp; Mint</text>
+        </svg>`,
+
+        brand_logo: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#FFFDF5"/>
+          <circle cx="300" cy="200" r="110" fill="#F6DF4B" stroke="#1D3587" stroke-width="5"/>
+          <path d="M255,235 L255,165 L345,235 L345,165" stroke="#1D3587" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="375" cy="135" r="20" fill="#F4A2B8"/>
+          <text x="300" y="365" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="22">LOGO &amp; MONOGRAM KIT</text>
+        </svg>`,
+
+        brand_stationery: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#FDE8EE"/>
+          <rect x="85" y="75" width="210" height="295" rx="16" fill="#FFFFFF" stroke="#7CCBC4" stroke-width="4"/>
+          <rect x="110" y="105" width="160" height="32" rx="16" fill="#F6DF4B"/>
+          <rect x="110" y="160" width="120" height="12" rx="6" fill="#B8EAE4"/>
+          <rect x="110" y="185" width="150" height="12" rx="6" fill="#F4A2B8"/>
+          <rect x="325" y="120" width="190" height="115" rx="16" fill="#1D3587"/>
+          <text x="420" y="183" text-anchor="middle" fill="#F6DF4B" font-family="Poppins,sans-serif" font-weight="700" font-size="16">KARTU NAMA</text>
+          <rect x="325" y="255" width="190" height="115" rx="16" fill="#7CCBC4"/>
+          <text x="420" y="318" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="700" font-size="16">AMPLOP &amp; STIKER</text>
+        </svg>`,
+
+        poster_theater: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#1D3587"/>
+          <rect x="130" y="28" width="340" height="394" rx="22" fill="#FFFDF5" stroke="#F6DF4B" stroke-width="6"/>
+          <path d="M130,50 C130,36 142,28 156,28 L444,28 C458,28 470,36 470,50 L470,135 L130,135 Z" fill="#2A4AB0"/>
+          <rect x="165" y="95" width="270" height="58" rx="29" fill="#F6DF4B" stroke="#1D3587" stroke-width="3"/>
+          <text x="300" y="131" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="19">FESTIVAL SENI KAMPUS</text>
+          <circle cx="300" cy="255" r="68" fill="#F4A2B8"/>
+          <circle cx="300" cy="255" r="42" fill="#FFF9C4"/>
+          <text x="300" y="375" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="700" font-size="15">POSTER ACARA &amp; PAMFLET</text>
+        </svg>`,
+
+        poster_carousel: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#E6F7F5"/>
+          <rect x="55" y="95" width="225" height="260" rx="22" fill="#FFFFFF" stroke="#1D3587" stroke-width="4"/>
+          <rect x="80" y="125" width="175" height="110" rx="14" fill="#F6DF4B"/>
+          <text x="167" y="186" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="16">SLIDE 01</text>
+          <rect x="320" y="95" width="225" height="260" rx="22" fill="#1D3587"/>
+          <rect x="345" y="125" width="175" height="110" rx="14" fill="#F4A2B8"/>
+          <text x="432" y="186" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="16">SLIDE 02</text>
+          <text x="300" y="405" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="700" font-size="17">CAROUSEL INSTAGRAM EDUKASI</text>
+        </svg>`,
+
+        merch_totebag: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#FFF9C4"/>
+          <path d="M235,140 C235,70 365,70 365,140" stroke="#1D3587" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <rect x="185" y="140" width="230" height="245" rx="24" fill="#FFFDF5" stroke="#7CCBC4" stroke-width="5"/>
+          <circle cx="300" cy="245" r="56" fill="#F4A2B8"/>
+          <polygon points="300,205 312,232 342,235 320,255 326,284 300,269 274,284 280,255 258,235 288,232" fill="#F6DF4B"/>
+          <text x="300" y="348" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="16">TOTE BAG STORYBOOK</text>
+        </svg>`,
+
+        merch_box: `<svg viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="450" fill="#F2F7FB"/>
+          <rect x="155" y="120" width="290" height="215" rx="24" fill="#7CCBC4" stroke="#1D3587" stroke-width="4"/>
+          <rect x="155" y="120" width="290" height="65" rx="20" fill="#F6DF4B" stroke="#1D3587" stroke-width="4"/>
+          <circle cx="300" cy="255" r="44" fill="#FFFDF5"/>
+          <text x="300" y="261" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="800" font-size="14">GIFT BOX</text>
+          <text x="300" y="385" text-anchor="middle" fill="#1D3587" font-family="Poppins,sans-serif" font-weight="700" font-size="17">DESAIN KEMASAN &amp; STICKER PACK</text>
+        </svg>`
+      };
+      return artworks[variant] || artworks.char_neilla;
+    }
+
+    /**
+     * Struktur Data Default Portofolio (Simulasi isi ./data/portfolio.json)
+     * Mendukung:
+     * 1. Kategori dinamis
+     * 2. Folder proyek (mengelompokkan banyak file karya dalam 1 kategori)
+     * 3. Karya satuan maupun karya di dalam folder
+     */
+    const DEFAULT_PORTFOLIO_DATA = {
+      categories: [
+        "Semua Kategori",
+        "Ilustrasi & Karakter",
+        "Branding & Identitas",
+        "Poster & Social Media",
+        "Packaging & Merch"
+      ],
+      folders: [
+        {
+          id: "fld-storybook-chars",
+          name: "Seri Karakter Storybook & Panggung",
+          category: "Ilustrasi & Karakter",
+          color: "sunny",
+          description: "Kumpulan eksplorasi ilustrasi karakter utama, ekspresi chibi, dekorasi chandelier teater, dan elemen botani pastel."
+        },
+        {
+          id: "fld-brand-identity",
+          name: "Identitas Visual & Kartu Kreator",
+          category: "Branding & Identitas",
+          color: "mint",
+          description: "Paket lengkap branding personal dan institusi: desain kartu identitas, logo monogram, dan perlengkapan alat tulis."
+        },
+        {
+          id: "fld-campaign-social",
+          name: "Kampanye Poster & Carousel Instagram",
+          category: "Poster & Social Media",
+          color: "rose",
+          description: "Koleksi poster acara teater kampus dan seri slide edukasi visual dengan tipografi Poppins."
+        },
+        {
+          id: "fld-merch-pack",
+          name: "Koleksi Merchandise & Kemasan Hadiah",
+          category: "Packaging & Merch",
+          color: "cobalt",
+          description: "Mockup dan desain siap cetak untuk tote bag kanvas, kotak hadiah pastel, serta stiker die-cut."
+        }
+      ],
+      artworks: [
+        // Isi Folder 1: Seri Karakter Storybook & Panggung (4 File)
+        {
+          id: "art-101",
+          title: "Ilustrasi Utama: Neilla's Progress",
+          category: "Ilustrasi & Karakter",
+          folderId: "fld-storybook-chars",
+          year: "2026",
+          description: "Ilustrasi utama bergaya buku cerita dengan bingkai gerbang kuning emas, tirai biru royal, dan karakter berkacamata.",
+          svgKey: "char_neilla"
+        },
+        {
+          id: "art-102",
+          title: "Lembar Ekspresi Chibi & Maskot",
+          category: "Ilustrasi & Karakter",
+          folderId: "fld-storybook-chars",
+          year: "2026",
+          description: "Variasi ekspresi karakter mini untuk stiker digital dan avatar media sosial.",
+          svgKey: "char_chibi"
+        },
+        {
+          id: "art-103",
+          title: "Ornamen Bunga Gerbera & Daun Sage",
+          category: "Ilustrasi & Karakter",
+          folderId: "fld-storybook-chars",
+          year: "2026",
+          description: "Aset ilustrasi botani pastel untuk bingkai halaman dan latar panggung.",
+          svgKey: "char_botanical"
+        },
+        {
+          id: "art-104",
+          title: "Latar Panggung Teater & Chandelier",
+          category: "Ilustrasi & Karakter",
+          folderId: "fld-storybook-chars",
+          year: "2025",
+          description: "Komposisi tirai panggung, pita bendera segitiga, dan lampu gantung pink filigree.",
+          svgKey: "char_stage"
+        },
+
+        // Isi Folder 2: Identitas Visual & Kartu Kreator (3 File)
+        {
+          id: "art-201",
+          title: "Desain Kartu Identitas Mahasiswa & Kreator",
+          category: "Branding & Identitas",
+          folderId: "fld-brand-identity",
+          year: "2026",
+          description: "Tata letak kartu identitas modern dengan aksen warna emas, biru dongker, dan ilustrasi avatar.",
+          svgKey: "brand_idcard"
+        },
+        {
+          id: "art-202",
+          title: "Logo Monogram & Panduan Warna",
+          category: "Branding & Identitas",
+          folderId: "fld-brand-identity",
+          year: "2026",
+          description: "Sistem logo geometris ramah mata dengan kombinasi warna Royal Cobalt dan Sunny Yellow.",
+          svgKey: "brand_logo"
+        },
+        {
+          id: "art-203",
+          title: "Set Stationery, Kartu Nama & Amplop",
+          category: "Branding & Identitas",
+          folderId: "fld-brand-identity",
+          year: "2025",
+          description: "Aplikasi identitas merek pada media cetak surat menyurat dan kartu nama.",
+          svgKey: "brand_stationery"
+        },
+
+        // Isi Folder 3: Kampanye Poster & Carousel Instagram (2 File)
+        {
+          id: "art-301",
+          title: "Poster Utama Festival Seni & Teater",
+          category: "Poster & Social Media",
+          folderId: "fld-campaign-social",
+          year: "2026",
+          description: "Poster promosi berukuran A3 dengan plakat judul kuning cerah dan kontras tinggi.",
+          svgKey: "poster_theater"
+        },
+        {
+          id: "art-302",
+          title: "Seri Carousel Instagram Edukasi Desain",
+          category: "Poster & Social Media",
+          folderId: "fld-campaign-social",
+          year: "2026",
+          description: "Template slide berkesinambungan untuk konten tips ilustrasi dan branding.",
+          svgKey: "poster_carousel"
+        },
+
+        // Isi Folder 4: Koleksi Merchandise & Kemasan Hadiah (2 File)
+        {
+          id: "art-401",
+          title: "Desain Tote Bag Kanvas Storybook",
+          category: "Packaging & Merch",
+          folderId: "fld-merch-pack",
+          year: "2026",
+          description: "Ilustrasi sablon 4 warna untuk tas kanvas edisi pameran kreatif.",
+          svgKey: "merch_totebag"
+        },
+        {
+          id: "art-402",
+          title: "Kemasan Kotak Hadiah Mint & Emas",
+          category: "Packaging & Merch",
+          folderId: "fld-merch-pack",
+          year: "2025",
+          description: "Struktur kemasan box lipat dengan pola bintang dan palet warna mint aqua.",
+          svgKey: "merch_box"
+        },
+
+        // Contoh Karya Satuan (Tanpa Folder, langsung tampil di grid kategori)
+        {
+          id: "art-501",
+          title: "Poster Tunggal: Pameran Ilustrasi Musim Panas",
+          category: "Poster & Social Media",
+          folderId: null,
+          year: "2026",
+          description: "Karya poster mandiri di luar folder proyek sebagai contoh tampilan item tunggal.",
+          svgKey: "poster_theater"
+        }
+      ]
+    };
+
+    // State Aplikasi
+    let portfolioData = null;
+    let activeCategory = "Semua Kategori";
+    let activeFolderId = null; // Jika tidak null, tampilan masuk ke mode isi folder
+    let lightboxItems = [];
+    let lightboxCurrentIndex = 0;
+    let uploadedDataUrlTemp = "";
+
+    // =========================================================================
+    // INISIALISASI & PEMUATAN DATA (JSON / LOCALSTORAGE)
+    // =========================================================================
+    async function initPortfolioApp() {
+      // 1. Cek apakah ada perubahan lokal dari Admin Mode di browser
+      const savedLocal = localStorage.getItem("neilla_portfolio_data_v1");
+      if (savedLocal) {
+        try {
+          portfolioData = JSON.parse(savedLocal);
+        } catch (e) {
+          portfolioData = structuredClone(DEFAULT_PORTFOLIO_DATA);
+        }
+      } else {
+        // 2. Coba baca ./data/portfolio.json jika di-host di GitHub Pages / server lokal
+        try {
+          const response = await fetch("./data/portfolio.json", { cache: "no-store" });
+          if (response.ok) {
+            portfolioData = await response.json();
+          } else {
+            portfolioData = structuredClone(DEFAULT_PORTFOLIO_DATA);
+          }
+        } catch (err) {
+          // Fallback ke data bawaan yang kaya ilustrasi
+          portfolioData = structuredClone(DEFAULT_PORTFOLIO_DATA);
+        }
+      }
+
+      renderAllViews();
+      setupScrollReveal();
+    }
+
+    function saveToLocalBrowser() {
+      try {
+        localStorage.setItem("neilla_portfolio_data_v1", JSON.stringify(portfolioData));
+      } catch (e) {
+        // Abaikan jika kuota storage penuh akibat gambar lokal besar
+      }
+    }
+
+    function renderAllViews() {
+      renderCategoryFilterBar();
+      renderPortfolioContent();
+      updateStatsSummary();
+      populateAdminDropdowns();
+    }
+
+    // =========================================================================
+    // RENDER FILTER KATEGORI
+    // =========================================================================
+    function renderCategoryFilterBar() {
+      const bar = document.getElementById("categoryFilterBar");
+      bar.innerHTML = "";
+
+      portfolioData.categories.forEach((cat) => {
+        // Hitung total karya pada kategori ini
+        const count = cat === "Semua Kategori"
+          ? portfolioData.artworks.length
+          : portfolioData.artworks.filter((a) => a.category === cat).length;
+
+        const isActive = activeCategory === cat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectCategory(cat);
+        btn.className = isActive
+          ? "px-4 sm:px-5 py-2.5 rounded-full bg-cobalt text-sunny font-bold text-xs sm:text-sm shadow-md border-2 border-cobalt transition flex items-center gap-2 cursor-pointer"
+          : "px-4 sm:px-5 py-2.5 rounded-full bg-white/90 text-cobalt font-semibold text-xs sm:text-sm hover:bg-sunny/50 border-2 border-mint-aqua/80 transition flex items-center gap-2 cursor-pointer";
+
+        btn.innerHTML = `
+          <span>${cat}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isActive ? "bg-sunny text-cobalt" : "bg-mint-pale text-cobalt"}">${count}</span>
+        `;
+        bar.appendChild(btn);
+      });
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      activeFolderId = null; // Kembali ke tampilan daftar folder saat ganti kategori
+      renderAllViews();
+    }
+
+    // =========================================================================
+    // RENDER FOLDER INTERAKTIF & KARYA DI GRID UTAMA
+    // =========================================================================
+    function renderPortfolioContent() {
+      const grid = document.getElementById("portfolioGrid");
+      const emptyState = document.getElementById("emptyState");
+      const breadcrumbBar = document.getElementById("folderBreadcrumbBar");
+      const folderBanner = document.getElementById("activeFolderBanner");
+
+      grid.innerHTML = "";
+
+      // MODE A: PENGGUNA SEDANG MEMBUKA SALAH SATU FOLDER
+      if (activeFolderId) {
+        const folder = portfolioData.folders.find((f) => f.id === activeFolderId);
+        if (!folder) {
+          activeFolderId = null;
+          renderPortfolioContent();
+          return;
+        }
+
+        const folderArtworks = portfolioData.artworks.filter((a) => a.folderId === activeFolderId);
+
+        breadcrumbBar.classList.remove("hidden");
+        folderBanner.classList.remove("hidden");
+        document.getElementById("breadcrumbCategory").textContent = folder.category;
+        document.getElementById("breadcrumbFolderName").textContent = folder.name;
+        document.getElementById("activeFolderTitle").textContent = folder.name;
+        document.getElementById("activeFolderDesc").textContent = folder.description || "Koleksi karya desain di dalam folder ini.";
+        document.getElementById("activeFolderCountBadge").textContent = `${folderArtworks.length} File Desain`;
+
+        if (folderArtworks.length === 0) {
+          emptyState.classList.remove("hidden");
+          return;
+        }
+        emptyState.classList.add("hidden");
+
+        folderArtworks.forEach((art, idx) => {
+          grid.appendChild(createArtworkCardElement(art, folderArtworks, idx));
+        });
+        return;
+      }
+
+      // MODE B: TAMPILAN DAFTAR FOLDER & KARYA SATUAN
+      breadcrumbBar.classList.add("hidden");
+      folderBanner.classList.add("hidden");
+
+      const visibleFolders = portfolioData.folders.filter((f) =>
+        activeCategory === "Semua Kategori" ? true : f.category === activeCategory
+      );
+
+      const standaloneArtworks = portfolioData.artworks.filter((a) => {
+        const noFolder = !a.folderId;
+        const matchCat = activeCategory === "Semua Kategori" ? true : a.category === activeCategory;
+        return noFolder && matchCat;
+      });
+
+      if (visibleFolders.length === 0 && standaloneArtworks.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      // Render Kartu Folder Interaktif 3D
+      visibleFolders.forEach((folder) => {
+        const itemsInside = portfolioData.artworks.filter((a) => a.folderId === folder.id);
+        grid.appendChild(createInteractiveFolderCard(folder, itemsInside));
+      });
+
+      // Render Karya Satuan (yang tidak masuk folder)
+      standaloneArtworks.forEach((art, idx) => {
+        grid.appendChild(createArtworkCardElement(art, standaloneArtworks, idx));
+      });
+    }
+
+    /**
+     * Membuat Elemen Kartu Folder Interaktif dengan Mini-Preview yang Mekar Saat Hover
+     */
+    function createInteractiveFolderCard(folder, itemsInside) {
+      const colorMap = {
+        sunny: { tab: "bg-sunny", body: "bg-sunny-soft", border: "border-sunny", badge: "bg-cobalt text-sunny" },
+        rose: { tab: "bg-rose-pastel", body: "bg-rose-soft", border: "border-rose-pastel", badge: "bg-cobalt text-rose-pastel" },
+        mint: { tab: "bg-mint-aqua", body: "bg-mint-pale", border: "border-mint-aqua", badge: "bg-cobalt text-mint-soft" },
+        cobalt: { tab: "bg-cobalt-light", body: "bg-cream-sky", border: "border-cobalt-light", badge: "bg-sunny text-cobalt" }
+      };
+      const theme = colorMap[folder.color] || colorMap.sunny;
+
+      const card = document.createElement("div");
+      card.className = "folder-card group cursor-pointer flex flex-col pt-4";
+      card.onclick = () => openFolderView(folder.id);
+
+      // Ambil maksimal 3 item pertama untuk efek tumpukan kartu mini di dalam folder
+      const preview1 = itemsInside[0];
+      const preview2 = itemsInside[1] || itemsInside[0];
+      const preview3 = itemsInside[2] || itemsInside[0];
+
+      const renderMiniThumb = (art) => {
+        if (!art) {
+          return `<div class="w-full h-full bg-white flex items-center justify-center text-cobalt/30 text-xs font-bold">Kosong</div>`;
+        }
+        if (art.imageUrl) {
+          return `<img src="${art.imageUrl}" alt="${art.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x220/FFFDF5/1D3587?text=Desain'" />`;
+        }
+        return `<div class="w-full h-full overflow-hidden [&>svg]:w-full [&>svg]:h-full [&>svg]:object-cover">${createStorybookSvgArtwork(art.svgKey)}</div>`;
+      };
+
+      card.innerHTML = `
+        <!-- Bagian Atas Folder: Tab + Tumpukan Kartu Mini yang Mekar saat Hover -->
+        <div class="relative h-48 mx-2">
+          <!-- Tab Folder -->
+          <div class="w-32 h-7 ${theme.tab} rounded-t-2xl border-t-2 border-x-2 border-cobalt/20 shadow-sm flex items-center px-3.5">
+            <span class="text-[11px] font-extrabold text-cobalt tracking-wide uppercase truncate">Folder</span>
+          </div>
+
+          <!-- Badan Belakang Folder -->
+          <div class="absolute inset-x-0 top-6 bottom-0 ${theme.tab} rounded-2xl rounded-tl-none border-2 border-cobalt/20 shadow-inner"></div>
+
+          <!-- 3 Kartu Mini Pratinjau Karya di Dalam Folder -->
+          <div class="folder-preview-1 absolute left-6 right-14 top-3 h-32 bg-white rounded-xl border-2 border-cobalt/20 shadow-md overflow-hidden -rotate-3">
+            ${renderMiniThumb(preview1)}
+          </div>
+          <div class="folder-preview-2 absolute left-10 right-10 top-2 h-32 bg-white rounded-xl border-2 border-cobalt/20 shadow-md overflow-hidden">
+            ${renderMiniThumb(preview2)}
+          </div>
+          <div class="folder-preview-3 absolute left-14 right-6 top-3 h-32 bg-white rounded-xl border-2 border-cobalt/20 shadow-md overflow-hidden rotate-3">
+            ${renderMiniThumb(preview3)}
+          </div>
+
+          <!-- Penutup Depan Folder (Front Flap) -->
+          <div class="folder-front-flap absolute inset-x-0 bottom-0 h-28 ${theme.body} backdrop-blur-sm rounded-2xl border-2 ${theme.border} shadow-lg p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-cobalt text-[11px] font-bold border border-cobalt/10 truncate">
+                ${folder.category}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full ${theme.badge} text-xs font-extrabold shadow-sm shrink-0">
+                ${itemsInside.length} File
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-cobalt">
+              <span class="text-xs font-bold group-hover:underline">Klik untuk buka folder →</span>
+              <span class="text-lg">📂</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Judul & Deskripsi Folder di Bawah -->
+        <div class="mt-3 px-2">
+          <h3 class="font-extrabold text-cobalt text-base sm:text-lg group-hover:text-cobalt-light transition leading-snug">
+            ${folder.name}
+          </h3>
+          <p class="text-xs text-cobalt/75 line-clamp-2 mt-1 leading-relaxed">
+            ${folder.description || "Klik untuk melihat seluruh koleksi file desain di dalam folder ini."}
+          </p>
+        </div>
+      `;
+
+      return card;
+    }
+
+    /**
+     * Membuat Kartu Karya Individu (Di Dalam Folder atau Karya Satuan)
+     */
+    function createArtworkCardElement(art, collectionList, indexInCollection) {
+      const card = document.createElement("div");
+      card.className = "group bg-white rounded-3xl border-2 border-mint-aqua/90 overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col cursor-pointer";
+      card.onclick = () => openLightbox(collectionList, indexInCollection);
+
+      const mediaHtml = art.imageUrl
+        ? `<img src="${art.imageUrl}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/FFFDF5/1D3587?text=Karya+Desain'" />`
+        : `<div class="w-full h-full overflow-hidden [&>svg]:w-full [&>svg]:h-full [&>svg]:object-cover group-hover:scale-105 transition-transform duration-500">${createStorybookSvgArtwork(art.svgKey)}</div>`;
+
+      card.innerHTML = `
+        <div class="relative h-52 bg-cream-sky overflow-hidden border-b border-mint-soft">
+          ${mediaHtml}
+          <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-cobalt/90 text-sunny text-[11px] font-bold shadow">
+            ${art.year || "2026"}
+          </div>
+          <div class="absolute inset-0 bg-cobalt/0 group-hover:bg-cobalt/20 transition flex items-center justify-center">
+            <span class="opacity-0 group-hover:opacity-100 px-4 py-2 rounded-full bg-sunny text-cobalt font-bold text-xs shadow-lg transform translate-y-2 group-hover:translate-y-0 transition">
+              🔍 Lihat Detail
+            </span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-soft text-cobalt text-[11px] font-bold mb-2">
+              ${art.category}
+            </span>
+            <h3 class="font-bold text-cobalt text-base leading-snug group-hover:text-cobalt-light transition">
+              ${art.title}
+            </h3>
+            <p class="text-xs text-cobalt/75 mt-1.5 line-clamp-2 leading-relaxed">
+              ${art.description || ""}
+            </p>
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function openFolderView(folderId) {
+      activeFolderId = folderId;
+      renderPortfolioContent();
+      document.getElementById("portofolio").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeFolderView() {
+      activeFolderId = null;
+      renderPortfolioContent();
+    }
+
+    // =========================================================================
+    // LIGHTBOX VIEWER MODAL
+    // =========================================================================
+    function openLightbox(items, index) {
+      lightboxItems = items;
+      lightboxCurrentIndex = index;
+      updateLightboxUI();
+      document.getElementById("lightboxModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function navigateLightbox(step) {
+      if (!lightboxItems.length) return;
+      lightboxCurrentIndex = (lightboxCurrentIndex + step + lightboxItems.length) % lightboxItems.length;
+      updateLightboxUI();
+    }
+
+    function updateLightboxUI() {
+      const art = lightboxItems[lightboxCurrentIndex];
+      if (!art) return;
+
+      document.getElementById("lightboxTitle").textContent = art.title;
+      document.getElementById("lightboxYear").textContent = art.year || "2026";
+      document.getElementById("lightboxDescription").textContent = art.description || "Tidak ada deskripsi tambahan.";
+      document.getElementById("lightboxCategoryBadge").textContent = art.category;
+      document.getElementById("lightboxCounter").textContent = `${lightboxCurrentIndex + 1} dari ${lightboxItems.length}`;
+
+      const folderBadge = document.getElementById("lightboxFolderBadge");
+      if (art.folderId) {
+        const folder = portfolioData.folders.find((f) => f.id === art.folderId);
+        if (folder) {
+          folderBadge.textContent = `📂 ${folder.name}`;
+          folderBadge.classList.remove("hidden");
+        } else {
+          folderBadge.classList.add("hidden");
+        }
+      } else {
+        folderBadge.classList.add("hidden");
+      }
+
+      const mediaContainer = document.getElementById("lightboxMediaContainer");
+      if (art.imageUrl) {
+        mediaContainer.innerHTML = `<img src="${art.imageUrl}" alt="${art.title}" class="max-h-[60vh] w-auto object-contain mx-auto" onerror="this.src='https://placehold.co/800x600/FFFDF5/1D3587?text=Pratinjau+Karya'" />`;
+      } else {
+        mediaContainer.innerHTML = `<div class="w-full [&>svg]:w-full [&>svg]:max-h-[58vh] [&>svg]:h-auto">${createStorybookSvgArtwork(art.svgKey)}</div>`;
+      }
+
+      const showNav = lightboxItems.length > 1;
+      document.getElementById("lightboxPrevBtn").style.display = showNav ? "flex" : "none";
+      document.getElementById("lightboxNextBtn").style.display = showNav ? "flex" : "none";
+    }
+
+    // Dukungan Tombol Keyboard Esc, Panah Kiri/Kanan di Lightbox
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("lightboxModal");
+      if (!modal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") navigateLightbox(-1);
+        if (e.key === "ArrowRight") navigateLightbox(1);
+      }
+    });
+
+    // =========================================================================
+    // ADMIN MODE (NO-CODE MANAGER + EXPORT JSON)
+    // =========================================================================
+    function openAdminDrawer() {
+      populateAdminDropdowns();
+      document.getElementById("adminDrawerBackdrop").classList.remove("hidden");
+    }
+
+    function closeAdminDrawer() {
+      document.getElementById("adminDrawerBackdrop").classList.add("hidden");
+    }
+
+    function switchAdminTab(tabName) {
+      document.getElementById("formAddArtwork").classList.toggle("hidden", tabName !== "addArtwork");
+      document.getElementById("panelAddFolder").classList.toggle("hidden", tabName !== "addFolder");
+      document.getElementById("panelGithubPython").classList.toggle("hidden", tabName !== "githubPython");
+
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.className = "admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-cobalt/70 hover:text-cobalt cursor-pointer";
+      });
+      const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+      activeBtn.className = "admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-sunny text-cobalt border-t-2 border-x-2 border-cobalt/15 cursor-pointer";
+    }
+
+    function showAdminToast(msg) {
+      const toast = document.getElementById("adminToast");
+      document.getElementById("adminToastText").textContent = msg;
+      toast.classList.remove("hidden");
+    }
+
+    function hideAdminToast() {
+      document.getElementById("adminToast").classList.add("hidden");
+    }
+
+    function populateAdminDropdowns() {
+      const realCategories = portfolioData.categories.filter((c) => c !== "Semua Kategori");
+      const artCatSelect = document.getElementById("artCategorySelect");
+      const newFolderCatSelect = document.getElementById("newFolderCategory");
+
+      artCatSelect.innerHTML = realCategories.map((c) => `<option value="${c}">${c}</option>`).join("");
+      newFolderCatSelect.innerHTML = realCategories.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+      updateAdminFolderDropdown();
+    }
+
+    function updateAdminFolderDropdown() {
+      const selectedCat = document.getElementById("artCategorySelect").value;
+      const folderSelect = document.getElementById("artFolderSelect");
+      const matchingFolders = portfolioData.folders.filter((f) => f.category === selectedCat);
+
+      folderSelect.innerHTML = `<option value="">-- Karya Satuan (Tanpa Folder) --</option>` +
+        matchingFolders.map((f) => `<option value="${f.id}">📂 ${f.name}</option>`).join("");
+    }
+
+    function handleLocalImagePreview(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedDataUrlTemp = e.target.result;
+        document.getElementById("artImageUrlInput").value = `./assets/${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddArtwork(e) {
+      e.preventDefault();
+      const title = document.getElementById("artTitleInput").value.trim();
+      const category = document.getElementById("artCategorySelect").value;
+      const folderId = document.getElementById("artFolderSelect").value || null;
+      const urlInput = document.getElementById("artImageUrlInput").value.trim();
+      const year = document.getElementById("artYearInput").value.trim() || "2026";
+      const description = document.getElementById("artDescInput").value.trim();
+
+      const newArt = {
+        id: "art-" + Date.now(),
+        title,
+        category,
+        folderId,
+        year,
+        description: description || "Karya desain terbaru yang ditambahkan melalui Admin Mode.",
+        imageUrl: uploadedDataUrlTemp || urlInput || "",
+        svgKey: "char_neilla"
+      };
+
+      portfolioData.artworks.unshift(newArt);
+      saveToLocalBrowser();
+      renderAllViews();
+
+      // Reset form
+      uploadedDataUrlTemp = "";
+      e.target.reset();
+      document.getElementById("artYearInput").value = "2026";
+      showAdminToast(`Berhasil menambahkan "${title}" ke portofolio!`);
+    }
+
+    function handleAddFolder(e) {
+      e.preventDefault();
+      const name = document.getElementById("newFolderName").value.trim();
+      const category = document.getElementById("newFolderCategory").value;
+      const color = document.getElementById("newFolderColor").value;
+      const description = document.getElementById("newFolderDesc").value.trim();
+
+      const newFolder = {
+        id: "fld-" + Date.now(),
+        name,
+        category,
+        color,
+        description: description || `Koleksi karya desain dalam folder ${name}.`
+      };
+
+      portfolioData.folders.unshift(newFolder);
+      saveToLocalBrowser();
+      renderAllViews();
+      e.target.reset();
+      showAdminToast(`Folder baru "${name}" berhasil dibuat!`);
+    }
+
+    function handleAddCategory(e) {
+      e.preventDefault();
+      const catName = document.getElementById("newCategoryName").value.trim();
+      if (!catName) return;
+
+      if (!portfolioData.categories.includes(catName)) {
+        portfolioData.categories.push(catName);
+        saveToLocalBrowser();
+        renderAllViews();
+        showAdminToast(`Kategori "${catName}" berhasil ditambahkan!`);
+      } else {
+        showAdminToast(`Kategori "${catName}" sudah ada.`);
+      }
+      e.target.reset();
+    }
+
+    function exportPortfolioJson() {
+      // Bersihkan base64 sementara jika ada agar file JSON tetap ringan dan bersih untuk GitHub
+      const cleanExport = structuredClone(portfolioData);
+      cleanExport.artworks = cleanExport.artworks.map((a) => {
+        if (a.imageUrl && a.imageUrl.startsWith("data:image")) {
+          const safeName = a.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+          return { ...a, imageUrl: `./assets/${safeName}` };
+        }
+        return a;
+      });
+
+      const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "portfolio.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAdminToast("File portfolio.json berhasil diunduh! Siap di-upload ke folder data/ di GitHub.");
+    }
+
+    function resetToDefaultData() {
+      localStorage.removeItem("neilla_portfolio_data_v1");
+      portfolioData = structuredClone(DEFAULT_PORTFOLIO_DATA);
+      activeCategory = "Semua Kategori";
+      activeFolderId = null;
+      renderAllViews();
+      showAdminToast("Data portofolio dikembalikan ke pengaturan awal.");
+    }
+
+    function copyPythonScript() {
+      const codeText = document.getElementById("pythonScriptBlock").innerText;
+      const textarea = document.createElement("textarea");
+      textarea.value = codeText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      showAdminToast("Skrip Python berhasil disalin ke clipboard!");
+    }
+
+    // =========================================================================
+    // STATISTIK, MOBILE MENU & SCROLL REVEAL
+    // =========================================================================
+    function updateStatsSummary() {
+      const catCount = portfolioData.categories.filter((c) => c !== "Semua Kategori").length;
+      document.getElementById("statCategories").textContent = catCount;
+      document.getElementById("statFolders").textContent = portfolioData.folders.length;
+      document.getElementById("statTotalArtworks").textContent = portfolioData.artworks.length;
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function setupScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal-item").forEach((el) => observer.observe(el));
+    }
+
+    // Jalankan Aplikasi Setelah Halaman Selesai Dimuat
+    window.addEventListener("DOMContentLoaded", initPortfolioApp);
+  </script>
+</body>
+</html>
